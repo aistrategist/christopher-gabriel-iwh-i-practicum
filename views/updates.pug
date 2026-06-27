@@ -1,0 +1,46 @@
+doctype html
+html
+  head
+    title= pageTitle
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    main.container
+      a.back-link(href="/") Return to the homepage
+
+      h1= pageTitle
+
+      if error
+        pre.error= error
+
+      form(method="POST", action="/update-cobj")
+        .form-group
+          label(for=properties.name) Name
+          input(
+            type="text"
+            id=properties.name
+            name=properties.name
+            placeholder="Example: AI Overview Visibility Test"
+            required
+          )
+
+        .form-group
+          label(for=properties.status) Status
+          input(
+            type="text"
+            id=properties.status
+            name=properties.status
+            placeholder="Example: Active"
+            required
+          )
+
+        .form-group
+          label(for=properties.summary) Experiment Summary
+          textarea(
+            id=properties.summary
+            name=properties.summary
+            placeholder="Briefly describe this AI search experiment."
+            rows="5"
+            required
+          )
+
+        button(type="submit") Create Custom Object Record

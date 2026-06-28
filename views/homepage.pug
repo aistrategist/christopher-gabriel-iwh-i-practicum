@@ -5,27 +5,30 @@ html
     link(rel="stylesheet", href="/css/style.css")
   body
     main.container
-      h1= pageTitle
-
-      a.button(href="/update-cobj") Add to this table
+      .header-row
+        div
+          h1= pageTitle
+          p.intro A simple HubSpot custom object integration that retrieves AI Search Experiment records and displays them in a table.
+        a.button(href="/update-cobj") Add to this table
 
       if error
         pre.error= error
 
       if data && data.length
-        table
-          thead
-            tr
-              th Name
-              th Status
-              th Experiment Summary
-              th Record ID
-          tbody
-            each record in data
+        .table-wrap
+          table
+            thead
               tr
-                td= record.properties[properties.name] || ''
-                td= record.properties[properties.status] || ''
-                td= record.properties[properties.summary] || ''
-                td= record.id
+                th Name
+                th Status
+                th Experiment Summary
+                th Record ID
+            tbody
+              each record in data
+                tr
+                  td= record.properties[properties.name] || ''
+                  td= record.properties[properties.status] || ''
+                  td= record.properties[properties.summary] || ''
+                  td.record-id= record.id
       else
         p.empty-state No AI Search Experiment records found yet.
